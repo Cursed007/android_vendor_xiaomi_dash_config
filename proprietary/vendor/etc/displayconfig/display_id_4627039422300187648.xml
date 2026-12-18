@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<!-- MIUI ADD: Adapt_MIUIAdaptFrame -->
+<displayConfiguration>
+    <!-- Global Brightness-Nit mapping -->
+    <screenBrightnessMap>
+        <point>
+            <value>0.000854597</value>
+            <nits>2.0</nits>
+        </point>
+        <point>
+            <value>0.499939</value>
+            <nits>600.0</nits>
+        </point>
+        <point>
+            <value>0.593761</value>
+            <nits>800.0</nits>
+        </point>
+        <point>
+            <value>0.836223</value>
+            <nits>2000.0</nits>
+        </point>
+        <point>
+            <value>1.0</value>
+            <nits>3500.0</nits>
+        </point>
+    </screenBrightnessMap>
+    <!-- root node for HBM-->
+    <highBrightnessMode enabled="true">
+        <!-- Transition point brightness from normal to HBM mode -->
+        <transitionPoint>0.499938</transitionPoint>
+        <!-- Minimum lux to enter HBM -->
+        <minimumLux>7180</minimumLux>
+        <!-- Time limitation for HBM-->
+        <timing>
+            <timeWindowSecs>0</timeWindowSecs>
+            <timeMaxSecs>0</timeMaxSecs>
+            <timeMinSecs>0</timeMinSecs>
+        </timing>
+        <!--Refresh rate limitation when the device is in HBM -->
+        <!-- <refreshRate>
+            <minimum>0</minimum>
+            <maximum>0</maximum>
+        </refreshRate> -->
+        <!-- Thermal limitation for HBM -->
+        <thermalStatusLimit>critical</thermalStatusLimit>
+        <!-- Low power mode limitation for HBM -->
+        <allowInLowPowerMode>true</allowInLowPowerMode>
+        <minimumHdrPercentOfScreen>0</minimumHdrPercentOfScreen>
+        <sdrHdrRatioMap>
+            <point>
+                <sdrNits>2.0</sdrNits>
+                <hdrRatio>8.0</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>2000.0</sdrNits>
+                <hdrRatio>8.0</hdrRatio>
+            </point>
+        </sdrHdrRatioMap>
+    </highBrightnessMode>
+    <!-- DisplayModeDirector prefers these values over the framework config.xml resources.
+         Keep the 60 Hz default for the Settings picker (via config_defaultRefreshRate), but let
+         the framework's effective default be 120 so the render range is [min, 120] instead of
+         being capped at 60 by a [0,60] default vote. -->
+    <refreshRate>
+        <defaultRefreshRate>120</defaultRefreshRate>
+    </refreshRate>
+    <!-- Brightness ramps (perceptual brightness per second). Without them the framework falls
+         back to config_brightness_ramp_rate_*, which the overlay sets above the 0-255 scale, so
+         every change was clamped to 1.0/s and auto brightness jumped instead of fading.
+         Slow ramps are used by auto brightness, fast ones by manual changes. -->
+    <screenBrightnessRampFastDecrease>0.50</screenBrightnessRampFastDecrease>
+    <screenBrightnessRampFastIncrease>0.60</screenBrightnessRampFastIncrease>
+    <screenBrightnessRampSlowDecrease>0.10</screenBrightnessRampSlowDecrease>
+    <screenBrightnessRampSlowIncrease>0.15</screenBrightnessRampSlowIncrease>
+    <screenBrightnessRampIncreaseMaxMillis>2000</screenBrightnessRampIncreaseMaxMillis>
+    <screenBrightnessRampDecreaseMaxMillis>3000</screenBrightnessRampDecreaseMaxMillis>
+    <ambientLightHorizonLong>1500</ambientLightHorizonLong>
+    <ambientLightHorizonShort>1000</ambientLightHorizonShort>
+    <!-- tsl2525_als reports integer lux: require more than 1 lux of change before
+         brightening, so a reading that toggles between N and N+1 does not move the screen.
+         Percentages still come from config_ambientBrighteningThresholds. -->
+    <ambientBrightnessChangeThresholds>
+        <brighteningThresholds>
+            <minimum>1</minimum>
+        </brighteningThresholds>
+    </ambientBrightnessChangeThresholds>
+    <ambientBrightnessChangeThresholdsIdle>
+        <brighteningThresholds>
+            <minimum>1</minimum>
+        </brighteningThresholds>
+    </ambientBrightnessChangeThresholdsIdle>
+</displayConfiguration>
+<!-- END Adapt_MIUIAdaptFrame -->
