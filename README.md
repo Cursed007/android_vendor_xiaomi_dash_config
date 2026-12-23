@@ -1,7 +1,7 @@
 # Dash vendor configuration
 
-POCO X8 Pro Max (dash), Android 17, crDroid 13.2. This repository contains the two full text configurations that differ from [oss-dash's pinned vendor base](https://gitlab.com/oss-dash/proprietary_vendor_xiaomi_dash/-/tree/40baa7101d3b48911574c59c495fc5065f2b98d6). The original vendor binaries remain with oss-dash.
+The local `bringup/hos4-global` branch tracks the configuration produced by the Dash extractor for POCO X8 Pro Max OS4.0.2.0.XPLMIXM. The new vendor tree already carries both resulting files. No copyfile overlay is needed for that exact tree.
 
-The [release manifest](https://github.com/Cursed007/android_local_manifests/tree/crdroid-13.2-dash-20261218) places these files at their original paths inside `vendor/xiaomi/dash` using Android repo copyfile entries. The vendor checkout will show two modified files. The resulting Git tree should be `eae23f0161bd1caaaef7d22edcc8f83a754457f5`.
+Global OS4 dropped `SmartGear1T1R 0`. Preserve the four Dash roaming and coexistence values and all three zero wake-lock timeouts. The calibrated display XML is byte-identical to R16. Compare both files after each fresh extraction.
 
-For a future base, review the display calibration and Wi-Fi coexistence values against its corresponding files before updating this repository. Keep the extraction logic in the [device tree](https://github.com/Cursed007/android_device_xiaomi_dash/tree/d8abf3e00edb4a3e99c48fd5ea2f36039502818d) consistent.
+The [R16 manifest](https://github.com/Cursed007/android_local_manifests/tree/crdroid-13.2-dash-20261218) pins the older configuration and vendor revisions. Its expected tree hash applies only to that release.
